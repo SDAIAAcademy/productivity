@@ -139,7 +139,7 @@ def doc_html(title: str, pages: list, header: str = T.CENTER, first_h1: bool = T
                     f'<div class="content">{inner}</div>'
                     f'<div class="foot"><span>{esc(title)}</span><span>صفحة {i} من {n}</span></div></section>')
     check = ("<script>window.addEventListener('load',()=>{const bad=[...document.querySelectorAll('.content')]"
-             ".map((c,i)=>c.scrollHeight>c.clientHeight+2?(i+1)+'(+'+(c.scrollHeight-c.clientHeight)+'px)':0).filter(Boolean);document.title='OVERFLOW:'+bad.join(',');});</script>")
+             ".map((c,i)=>c.scrollHeight>c.clientHeight+2?(i+1)+'(+'+(c.scrollHeight-c.clientHeight)+'px)':0).filter(Boolean);document.documentElement.setAttribute('data-overflow',bad.join(','));});</script>")
     return (f'<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>{esc(title)}</title>'
             '<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">'
             f"<style>{PDF_CSS}</style>{check}</head><body>{''.join(body)}</body></html>")
@@ -159,7 +159,7 @@ def write_pdf(path: Path, html_text: str, chrome: str) -> None:
         url = src.as_uri()
         dom = subprocess.run([chrome, "--headless=new", "--disable-gpu", "--virtual-time-budget=8000", "--dump-dom", url],
                              capture_output=True, text=True, encoding="utf-8").stdout
-        m = re.search(r"<title>OVERFLOW:([^<]*)</title>", dom)
+        m = re.search(r'data-overflow="([^"]*)"', dom)
         if m and m.group(1):
             print(f"  ! {path.name}: content overflows on page(s) {m.group(1)}")
         subprocess.run([chrome, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--virtual-time-budget=8000",
@@ -442,7 +442,7 @@ def write_budget() -> list[str]:
     print(f"  {path.relative_to(LABS)}")
     return [
         "«إدارة المشاريع الاحترافية»: التكلفة المخططة مكتوبة يدويًا 48,000 بدل الصيغة =C*D (الصحيح 45,000).",
-        "بعد الإصلاح: التكلفة المخططة 484,100 والمصروف 370,000 (71%)، مطابقًا للتقرير الربعي (ص 8).",
+        "بعد الإصلاح: التكلفة المخططة 484,100، والمصروف 370,000، أي 71% من الميزانية المعتمدة 520,000 (التقرير الربعي ص 8).",
         "«الأمن السيبراني للموظفين»: المتبقي =E-F للصف السابق (F من الصف الأعلى) بدل الصف نفسه.",
         "«إمكانية الوصول الرقمي»: تكلفة المتدرب نص «3,200 ريال» لا رقم، فتظهر #VALUE! في التكلفة والمتبقي والنسبة.",
         "«الإسعافات الأولية»: نسبة الصرف =E/F مقلوبة (يجب =F/E).",
