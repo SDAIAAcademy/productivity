@@ -2,14 +2,15 @@
 # requires-python = ">=3.10"
 # dependencies = ["python-docx>=1.1", "xlsxwriter>=3.2"]
 # ///
-"""Generate the Al-Waha Shared Services Center file pack used by every lab (labs/files/).
+"""Generate the file pack of the case study (a fictional shared services centre) used by every lab (labs/files/).
 
     uv run labs/tools/prepare_files.py            # everything
     uv run labs/tools/prepare_files.py --no-pdf   # skip the PDFs (no Chrome needed)
 
 Deterministic: the same seed gives the same files, so every participant and every answer key match. PDFs are printed
 by headless Chrome (Arabic shaping and right-to-left layout come for free); set CHROME=/path/to/chrome if it is not
-found. All names, numbers and organisations are fictional; national IDs and mobiles only look real.
+found. All numbers and organisations are fictional; people appear as roles, coded labels or one placeholder per slot;
+national IDs and mobiles only look real.
 """
 from __future__ import annotations
 
@@ -291,14 +292,15 @@ def gen_inquiries(rng: random.Random):
     records = []
     for k, i in enumerate(order):
         female = rng.random() < 0.48
-        first = rng.choice(T.FIRST_F if female else T.FIRST_M)
-        last = rng.choice(T.LAST)
+        # the same draws as the former name lists, so every other column keeps its value
+        rng.choice(range(T.NAME_DRAWS[1] if female else T.NAME_DRAWS[0]))
+        rng.choice(range(T.NAME_DRAWS[2]))
         d = start + timedelta(days=int(k * 91 / len(order)) + rng.randint(0, 1))
         d = min(d, date(2026, 9, 30))
         status = rng.choice(T.STATUSES)
         records.append({
             "id": f"INQ-{26000 + k + 1}", "date": d, "entity": rng.choices(T.ENTITIES, weights)[0],
-            "channel": rng.choice(T.CHANNELS), "name": f"{first} {last}",
+            "channel": rng.choice(T.CHANNELS), "name": f"مستفيد B-{(k * 37) % 9000 + 1000:04d}",
             "mobile": "05" + "".join(str(rng.randint(0, 9)) for _ in range(8)),
             "email": f"user{rng.randint(1000, 9999)}@mail.example",
             "nid": "1" + "".join(str(rng.randint(0, 9)) for _ in range(9)),
@@ -320,7 +322,7 @@ def write_inquiries(records) -> None:
     head = wb.add_format({"bold": True, "bg_color": "#0F766E", "font_color": "#FFFFFF", "border": 1, "font_name": "Arial"})
     cell = wb.add_format({"font_name": "Arial", "text_wrap": True, "valign": "top"})
     dfmt = wb.add_format({"font_name": "Arial", "num_format": "yyyy-mm-dd", "valign": "top"})
-    cols = [("رقم الطلب", 12), ("تاريخ الاستلام", 13), ("الجهة", 28), ("القناة", 15), ("اسم المستفيد", 20), ("الجوال", 13),
+    cols = [("رقم الطلب", 12), ("تاريخ الاستلام", 13), ("الجهة", 28), ("القناة", 15), ("المستفيد", 20), ("الجوال", 13),
             ("البريد الإلكتروني", 24), ("رقم الهوية", 13), ("نص الاستفسار", 60), ("الحالة", 13), ("مدة المعالجة (يوم)", 10)]
     for j, (c, w) in enumerate(cols):
         ws.write(0, j, c, head)
@@ -338,8 +340,8 @@ def write_inquiries(records) -> None:
     info.right_to_left()
     info.set_column(0, 0, 100)
     for k, line in enumerate([
-        "استفسارات مكتوبة وردت إلى مركز الواحة للخدمات المشتركة عبر البوابة والبريد ونموذج الموقع، من 1 يوليو إلى 30 سبتمبر 2026م.",
-        "الملف تدريبي افتراضي: الأسماء والجوالات وأرقام الهوية وهمية، لكنها تُعامل كبيانات شخصية لأغراض التمرين.",
+        "استفسارات مكتوبة وردت إلى مركز الخدمات المشتركة عبر البوابة والبريد ونموذج الموقع، من 1 يوليو إلى 30 سبتمبر 2026م.",
+        "الملف تدريبي افتراضي: رموز المستفيدين والجوالات وأرقام الهوية وهمية، لكنها تُعامل كبيانات شخصية لأغراض التمرين؛ فرمز المستفيد يدل على شخص في نظام المركز.",
         "قبل رفع الملف إلى أي تطبيق: احذف الأعمدة الشخصية أو رمّزها، واحتفظ بجدول الربط على جهازك.",
         "لا يوجد عمود للتصنيف: تصنيف الاستفسارات جزء من التمرين.",
     ]):
@@ -580,7 +582,7 @@ def report_pages() -> list:
          ("p", "حقق المركز في الربع الثالث تحسنًا في أغلب مؤشراته الرئيسية؛ إذ عالج 48,600 طلب بزيادة 7.5% عن الربع الثاني، "
                "وانخفض متوسط مدة المعالجة من 4.2 إلى 3.8 يوم عمل، وارتفع رضا المستفيدين إلى 84%."),
          ("p", "ولم يبلغ أي مؤشر مستهدفه بعد، وأبعدها عنه ثلاثة: مدة المعالجة (المستهدف 3 أيام)، ونسبة القنوات الرقمية (41% مقابل 50%)، "
-               "والالتزام باتفاقيات مستوى الخدمة (91% مقابل 95%). ويتركز الأداء الأضعف في صندوق السدرة للإقراض."),
+               "والالتزام باتفاقيات مستوى الخدمة (91% مقابل 95%). ويتركز الأداء الأضعف في الجهة ج (الإقراض)."),
          ("h2", "أبرز ما يحتاج قرارًا"),
          ("ol", ["اعتماد أمر التغيير الخاص بمتطلبات الوصول في بوابة الخدمات الذاتية (186,000 ريال) قبل 22 أكتوبر.",
                  "تعزيز مكتب خدمة المستفيدين مؤقتًا في أسبوع إطلاق البوابة لمواجهة زيادة متوقعة بنحو 30% في الاستفسارات.",
@@ -592,7 +594,7 @@ def report_pages() -> list:
          ("p", "ارتفعت الطلبات في سبتمبر بسبب بدء العام الدراسي وطلبات تحديث البيانات، مع ثبات عدد الموظفين.")],
         [("h1", "2. الأداء حسب الجهة المستفيدة"), ("table", ent_rows),
          ("chart", {"title": "متوسط مدة المعالجة (يوم عمل)", "rows": [(e, d) for e, _, d, _ in T.REPORT_ENTITIES], "max": 5.5}),
-         ("p", "سجل صندوق السدرة للإقراض أطول مدة معالجة وأدنى رضا، وترتبط معظم طلباته بالمستحقات المالية وشهادات الراتب التي تعتمد على بيانات من أنظمة متعددة.")],
+         ("p", "سجل الجهة ج (الإقراض) أطول مدة معالجة وأدنى رضا، وترتبط معظم طلباته بالمستحقات المالية وشهادات الراتب التي تعتمد على بيانات من أنظمة متعددة.")],
         [("h1", "3. قنوات الخدمة"),
          ("chart", {"title": "توزيع الطلبات حسب القناة", "rows": [("البوابة الإلكترونية", 41), ("الهاتف", 34), ("البريد الإلكتروني", 15), ("الحضور الشخصي", 10)], "unit": "%", "max": 50}),
          ("p", "ارتفعت حصة البوابة من 36% إلى 41%، وما زال الهاتف القناة الثانية. ومتوسط الانتظار الهاتفي 2.6 دقيقة في الربع، وبلغ 4.5 دقائق في الأسبوع الأخير من سبتمبر بسبب نقص الموظفين."),
@@ -622,7 +624,7 @@ def report_pages() -> list:
         [("h1", "9. التوصيات"),
          ("ol", ["اعتماد أمر التغيير الخاص بمتطلبات الوصول قبل 22 أكتوبر.", "تعزيز مكتب خدمة المستفيدين بستة موظفين مؤقتًا في الأسبوع الأول من الإطلاق.",
                  "إعداد دليل إجابات موحد لأكثر عشرين سؤالًا تكرارًا ونشره في البوابة.", "إعادة الاستبيان إلى نهاية المكالمة لرفع نسبة الاستجابة.",
-                 "رفع خطة بديلة لنظام إدارة الوثائق في الربع الرابع.", "معالجة أسباب تأخر طلبات صندوق السدرة مع إدارتي المالية والموارد البشرية."])],
+                 "رفع خطة بديلة لنظام إدارة الوثائق في الربع الرابع.", "معالجة أسباب تأخر طلبات الجهة ج مع إدارتي المالية والموارد البشرية."])],
         [("h1", "ملحق: تعريف المؤشرات والمنهجية"),
          ("table", [["المؤشر", "التعريف"], ["متوسط مدة المعالجة", "متوسط أيام العمل من استلام الطلب إلى إغلاقه، للطلبات المغلقة في الربع"],
                     ["رضا المستفيدين", "نسبة من قيّموا الخدمة بـ4 أو 5 من 5 في الاستبيان القصير"], ["الحل من أول تواصل", "نسبة الطلبات التي أُغلقت دون تواصل ثانٍ من المستفيد خلال 7 أيام"],
@@ -675,7 +677,7 @@ def main() -> None:
 
     print("DOCX")
     write_docx(OUT / "accommodation_request.docx", T.ACCOMMODATION["title"], T.ACCOMMODATION["pages"])
-    write_docx(OUT / "report_excerpt_en.docx", T.EN_EXCERPT_TITLE, [[("p", p) for p in T.EN_EXCERPT]], header="International Digital Services Review 2026")
+    write_docx(OUT / "report_excerpt_en.docx", T.EN_EXCERPT_TITLE, [[("p", p) for p in T.EN_EXCERPT]], header="A 2026 review of digital public services")
     for num, day, issuer, cls, subject, body in T.CIRCULARS:
         name = f"{num.replace('ت-', 'C-')}_{day.split()[0]}oct.docx"
         write_docx(OUT / "circulars" / name, f"تعميم رقم {num}: {subject}",
@@ -713,7 +715,7 @@ def main() -> None:
         write_pdf(OUT / "hr_faq.pdf", doc_html("الأسئلة الشائعة للموظفين · الموارد البشرية", hr_faq_pages()), chrome)
         write_pdf(OUT / "visual_identity_guide.pdf", doc_html(T.IDENTITY["title"], identity_pages()), chrome)
         write_pdf(OUT / "lecture_05_service_quality.pdf", doc_html(T.LECTURE["title"], T.LECTURE["pages"], header="جامعة افتراضية · كلية الإدارة"), chrome)
-        for key, name in (("a", "quote_a_alofuq.pdf"), ("b", "quote_b_naseej.pdf"), ("c", "quote_c_rawasi.pdf")):
+        for key, name in (("a", "quote_a.pdf"), ("b", "quote_b.pdf"), ("c", "quote_c.pdf")):
             q = T.QUOTES[key]
             write_pdf(OUT / name, doc_html(f"عرض {q['company']}", q["pages"], header=q["company"]), chrome)
 
@@ -734,11 +736,11 @@ def main() -> None:
           "81% is the measured figure. The September survey switched to SMS and response fell to 12% (appendix, page 12).",
           "- Pages: 12. Q3 requests 48,600 = 15,900 + 16,300 + 16,400.", "",
           "## Supplier quotations (Lab 2.2)", "",
-          "| | Al-Ofuq (A) | Naseej (B) | Rawasi (C) |", "|---|---|---|---|",
+          "| | Supplier A | Supplier B | Supplier C |", "|---|---|---|---|",
           "| Headline (p. 1) | 1,450,000 incl. VAT | 1,180,000 | «from 520,000 / year» |",
           "| Real 3-year cost | 1,330,000 + VAT = 1,529,500 incl. 15% VAT, but p. 1 says 1,450,000: **mismatch to query** (p. 4 vs p. 1) | 1,180,000 + Arabic chatbot 260,000 + integration (unpriced) + VAT (p. 3, p. 5) | "
           + f"{c3[0]:,} + {c3[1]:,} + {c3[2]:,} = {sum(c3):,} incl. VAT (7% escalation, p. 3) |",
-          "| Hosting | Riyadh (p. 2) | **Frankfurt** (p. 5): fails the in-Kingdom hosting rule in the procurement guide | Dammam (p. 2) |",
+          "| Hosting | in the Kingdom (p. 2) | **outside the Kingdom** (p. 5): fails the in-Kingdom hosting rule in the procurement guide | in the Kingdom (p. 2) |",
           "| Arabic chatbot | included (p. 2) | **optional +260,000** (p. 5) | included (p. 2) |",
           "| Availability SLA | 99.5% (p. 3) | **99%** (p. 2): below the 99.5% minimum | 99.9% (p. 2) |",
           "| Integration with portal + HR | included (p. 2) | **not included** (p. 5) | included (p. 2) |",
@@ -756,9 +758,10 @@ def main() -> None:
           "- Needs the Director General: the change order, before 22 Oct (after that it cannot ship before the 15 Nov launch).",
           "- Accessibility test **not scheduled**: a high risk with no owner.", "",
           "## meeting_transcript_sept_review.txt (Lab 2.2)", "",
-          "- Actions: unified answer guide (Majed + Lama, 31 Oct); link it to the portal FAQ (Bandar, with Majed, no date); two training "
-          "batches, schedule to supervisors on Sunday (Sara); survey back at end of call (Bandar, before end of month); AI guidelines (Lama, 15 Nov).",
-          "- Open: temporary extra staff for launch week (Noura to come back next week). Next meeting Thursday 22 Oct.",
+          "- Actions: unified answer guide (call-centre supervisor + quality analyst, 31 Oct); link it to the portal FAQ (systems specialist, "
+          "with the call-centre supervisor, no date); two training batches, schedule to supervisors on Sunday (training coordinator); survey back "
+          "at end of call (systems specialist, before end of month); AI guidelines (quality analyst, 15 Nov).",
+          "- Open: temporary extra staff for launch week (the chair to come back next week). Next meeting Thursday 22 Oct.",
           "- September satisfaction: 80% approved (82% was before removing duplicate responses).",
           "- 28 minutes were not transcribed (off-topic); say so in the minutes.", "",
           "## circulars/ (Lab 4.1)", "",

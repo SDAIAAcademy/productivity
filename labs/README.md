@@ -5,7 +5,7 @@ Lab guides for the SDAIA Academy **AI Productivity (رفع الإنتاجية ب
 web page with the goal, the files, timed steps with copyable prompts, check questions, a stretch task ✱ and folded
 instructor notes.
 
-All labs share one case study: **مركز الواحة للخدمات المشتركة** (Al-Waha Shared Services Center), a fictional center that
+All labs share one case study: **مركز الخدمات المشتركة**, a fictional shared services center that
 runs HR, finance, procurement, IT and beneficiary services for six fictional government entities. Undergraduates play a
 co-op trainee at the center, and some labs have a student variant.
 
@@ -49,7 +49,7 @@ Free tiers are enough for most labs. Where a feature is limited or unavailable i
 | `beneficiary_inquiries_q3.xlsx` | 458 written inquiries with personal data | 6 duplicate rows, inconsistent channel names, no topic column |
 | `quarterly_report_q3_2026.pdf` | Quarterly performance report, 12 pages with charts | Summary says satisfaction 84%, the KPI table says 81% |
 | `policy_flexible_work.pdf`, `procurement_guide.pdf`, `hr_faq.pdf` | Center policies | Grounding for the notebook and the custom assistant |
-| `quote_a_alofuq.pdf`, `quote_b_naseej.pdf`, `quote_c_rawasi.pdf` | Three supplier quotations | Hidden exclusions, hosting outside the Kingdom, escalation clauses, page references |
+| `quote_a.pdf`, `quote_b.pdf`, `quote_c.pdf` (suppliers A, B and C) | Three supplier quotations | Hidden exclusions, hosting outside the Kingdom, escalation clauses, page references |
 | `inbox_week43.txt` | Eight emails | An angry beneficiary with personal data, an English invitation, phishing |
 | `report_excerpt_en.docx`, `glossary_en_ar.xlsx` | English excerpt and the center's glossary | Translation with fixed terms |
 | `meeting_transcript_sept_review.txt` | Automatic transcript, 40 minutes | A 28-minute untranscribed gap, one undecided item, a corrected figure |

@@ -24,11 +24,11 @@ Instructor material. Regenerating the files regenerates this page; do not edit b
 
 ## Supplier quotations (Lab 2.2)
 
-| | Al-Ofuq (A) | Naseej (B) | Rawasi (C) |
+| | Supplier A | Supplier B | Supplier C |
 |---|---|---|---|
 | Headline (p. 1) | 1,450,000 incl. VAT | 1,180,000 | «from 520,000 / year» |
 | Real 3-year cost | 1,330,000 + VAT = 1,529,500 incl. 15% VAT, but p. 1 says 1,450,000: **mismatch to query** (p. 4 vs p. 1) | 1,180,000 + Arabic chatbot 260,000 + integration (unpriced) + VAT (p. 3, p. 5) | 520,000 + 556,400 + 595,348 = 1,671,748 incl. VAT (7% escalation, p. 3) |
-| Hosting | Riyadh (p. 2) | **Frankfurt** (p. 5): fails the in-Kingdom hosting rule in the procurement guide | Dammam (p. 2) |
+| Hosting | in the Kingdom (p. 2) | **outside the Kingdom** (p. 5): fails the in-Kingdom hosting rule in the procurement guide | in the Kingdom (p. 2) |
 | Arabic chatbot | included (p. 2) | **optional +260,000** (p. 5) | included (p. 2) |
 | Availability SLA | 99.5% (p. 3) | **99%** (p. 2): below the 99.5% minimum | 99.9% (p. 2) |
 | Integration with portal + HR | included (p. 2) | **not included** (p. 5) | included (p. 2) |
@@ -59,8 +59,8 @@ Procurement route: every option exceeds 1,000,000 riyals over three years, so **
 
 ## meeting_transcript_sept_review.txt (Lab 2.2)
 
-- Actions: unified answer guide (Majed + Lama, 31 Oct); link it to the portal FAQ (Bandar, with Majed, no date); two training batches, schedule to supervisors on Sunday (Sara); survey back at end of call (Bandar, before end of month); AI guidelines (Lama, 15 Nov).
-- Open: temporary extra staff for launch week (Noura to come back next week). Next meeting Thursday 22 Oct.
+- Actions: unified answer guide (call-centre supervisor + quality analyst, 31 Oct); link it to the portal FAQ (systems specialist, with the call-centre supervisor, no date); two training batches, schedule to supervisors on Sunday (training coordinator); survey back at end of call (systems specialist, before end of month); AI guidelines (quality analyst, 15 Nov).
+- Open: temporary extra staff for launch week (the chair to come back next week). Next meeting Thursday 22 Oct.
 - September satisfaction: 80% approved (82% was before removing duplicate responses).
 - 28 minutes were not transcribed (off-topic); say so in the minutes.
 
