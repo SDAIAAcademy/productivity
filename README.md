@@ -27,11 +27,39 @@ Undergraduates play a co-op trainee at the center, and most labs have a study va
 ## Repository
 
 ```
-index.html          course page
-slides/             one HTML deck per day (Arabic, RTL)
+course.json         the manifest: days, sessions, outcomes, labs, capstone, tools and sources
+slides/             the slides of each day (Arabic, RTL)
 assets/             tool logos used on the slides and lab pages
 labs/               lab guides (D{day}_{n}_*.html), capstone page, file pack and its generator (see labs/README.md)
 ```
+
+The SDAIA Academy engine builds the site from these sources (`node academy.mjs build`, see AGENTS.md):
+the course page, the decks, the lab pages and the Markdown for AI assistants. The built site is
+published on the `gh-pages` branch.
+
+## ملفات التدريب
+
+كل تمرين صفحة فيها الهدف، والملفات، وخطوات بأوقات، وأوامر جاهزة للنسخ، وأسئلة تحقّق، وتمرين إضافي ✱، وملاحظات للمدرّب. نزّل من الملفات ما يذكره التمرين فقط، واحتفظ بحقيبة الإنتاجية مفتوحة طوال الأسبوع.
+
+| الملف | ما فيه |
+|---|---|
+| [`my_productivity_kit.xlsx`](labs/files/my_productivity_kit.xlsx) | حقيبة الإنتاجية: خريطة المهام، وسجل الإنتاجية، ومكتبة الأوامر |
+| [`minutes_portal_committee.pdf`](labs/files/minutes_portal_committee.pdf) | محضر اللجنة التوجيهية للبوابة · 4 صفحات |
+| [`beneficiary_inquiries_q3.xlsx`](labs/files/beneficiary_inquiries_q3.xlsx) | 458 استفسارًا ببيانات شخصية مصطنعة |
+| [`quarterly_report_q3_2026.pdf`](labs/files/quarterly_report_q3_2026.pdf) | تقرير الأداء الربعي · 12 صفحة |
+| [`policy_flexible_work.pdf`](labs/files/policy_flexible_work.pdf) | سياسة العمل المرن |
+| [`procurement_guide.pdf`](labs/files/procurement_guide.pdf) | دليل إجراءات المشتريات |
+| [`hr_faq.pdf`](labs/files/hr_faq.pdf) | الأسئلة الشائعة للموظفين |
+| [`quote_a/b/c_*.pdf`](labs/files/quote_a_alofuq.pdf) | ثلاثة عروض أسعار من موردين |
+| [`inbox_week43.txt`](labs/files/inbox_week43.txt) | ثماني رسائل بريد |
+| [`meeting_transcript_sept_review.txt`](labs/files/meeting_transcript_sept_review.txt) | تفريغ آلي لاجتماع من 40 دقيقة |
+| [`training_budget_2026.xlsx`](labs/files/training_budget_2026.xlsx) | ميزانية التدريب بصيغ معطوبة |
+| [`service_kpis_2026.xlsx`](labs/files/service_kpis_2026.xlsx) | مؤشرات الخدمة الشهرية لكل جهة |
+| [`visual_identity_guide.pdf`](labs/files/visual_identity_guide.pdf) | دليل الهوية البصرية المختصر |
+| [`circulars/`](labs/files/circulars/) | ستة تعاميم وقالب النشرة (من صفحة التمرين 4.1) |
+
+كل الملفات في [labs/files/](labs/files/)، وتفاصيل كل ملف وما زُرع فيه في [labs/README.md](labs/README.md).
+أسماء التطبيقات أمثلة لا توصيات، وكل الأسماء والجهات والأرقام في ملفات التدريب افتراضية.
 
 ## Sources
 
