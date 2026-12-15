@@ -12,7 +12,7 @@ data, research, custom assistants, agents and small apps built by describing the
 | 1 | أساسيات العمل مع الذكاء الاصطناعي · Foundations: fluency, limits, safe use and prompting | [day1](https://sdaiaacademy.github.io/productivity/slides/day1.html) | 1.1 to 1.4 |
 | 2 | الإنتاجية في المهام اليومية · Everyday work: write, read, analyse, present | [day2](https://sdaiaacademy.github.io/productivity/slides/day2.html) | 2.1 to 2.4 |
 | 3 | البحث والمعرفة وإعادة تصميم العمل · Research, knowledge and workflows | [day3](https://sdaiaacademy.github.io/productivity/slides/day3.html) | 3.1 to 3.4 |
-| 4 | الوكلاء والبرمجة التوليدية والتبنّي · Agents, vibe coding and adoption | [day4](https://sdaiaacademy.github.io/productivity/slides/day4.html) | 4.1 to 4.4 |
+| 4 | الوكلاء والبناء بالوصف والتبنّي · Agents, building by description and adoption | [day4](https://sdaiaacademy.github.io/productivity/slides/day4.html) | 4.1 to 4.4 |
 | 5 | عروض المشروع الختامي · Capstone presentations | [day5](https://sdaiaacademy.github.io/productivity/slides/day5.html) | [capstone](https://sdaiaacademy.github.io/productivity/labs/capstone.html) |
 
 Each day has four sessions. Every session is about 20–25
