@@ -2,16 +2,16 @@
   "v": 1,
   "engine": "1.1.1",
   "build": {
-    "at": "2026-12-16T12:59:06Z",
+    "at": "2026-12-16T13:22:08Z",
     "version": "2026.2.0",
-    "commit": "2aa6367"
+    "commit": "61e0d42"
   },
   "lang": "ar",
   "dir": "rtl",
   "totals": {
     "decks": 5,
     "slides": 211,
-    "words": 16364,
+    "words": 16362,
     "notes": 143,
     "notes_ratio": 0.68,
     "activities": 18,
@@ -53,7 +53,7 @@
       "label": "اليوم 1",
       "title": "أساسيات العمل مع الذكاء الاصطناعي",
       "slides": 55,
-      "words": 4392,
+      "words": 4390,
       "notes": 41,
       "notes_ratio": 0.75,
       "activities": 3,
@@ -134,7 +134,7 @@
           "label": "الجلسة 2",
           "title": "الطلاقة 4D والحدود والاستخدام الآمن",
           "slides": 13,
-          "words": 1090,
+          "words": 1088,
           "notes": 10,
           "notes_ratio": 0.77,
           "activities": 1,

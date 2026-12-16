@@ -7,12 +7,12 @@
 ## المقرر
 
 - [صفحة المقرر](https://sdaiaacademy.github.io/productivity/index.md): نظرة عامة ونواتج التعلم والجدول والمختبرات؛ الصفحة نفسها https://sdaiaacademy.github.io/productivity/index.html
-- [المقرر كاملًا](https://sdaiaacademy.github.io/productivity/llms-full.txt): كل وحدة وجلسة وشريحة في ملف واحد، نحو 41,162 من الوحدات النصية
+- [المقرر كاملًا](https://sdaiaacademy.github.io/productivity/llms-full.txt): كل وحدة وجلسة وشريحة في ملف واحد، نحو 41,158 من الوحدات النصية
 - [أسئلة التدريب](https://sdaiaacademy.github.io/productivity/practice.html): أسئلة تختبر بها نفسك، مع تعليل بعد كل إجابة
 
 ## الشرائح
 
-- [اليوم 1: أساسيات العمل مع الذكاء الاصطناعي](https://sdaiaacademy.github.io/productivity/slides/day1.md): الجلسات: الذكاء الاصطناعي في العمل: أين يساعد وأين يضرّ، الطلاقة 4D والحدود والاستخدام الآمن، هندسة الأوامر بإطار RICE، الحوار والتحسين والسياق الدائم؛ الصفحة: https://sdaiaacademy.github.io/productivity/slides/day1.html؛ نحو 11,070 من الوحدات النصية
+- [اليوم 1: أساسيات العمل مع الذكاء الاصطناعي](https://sdaiaacademy.github.io/productivity/slides/day1.md): الجلسات: الذكاء الاصطناعي في العمل: أين يساعد وأين يضرّ، الطلاقة 4D والحدود والاستخدام الآمن، هندسة الأوامر بإطار RICE، الحوار والتحسين والسياق الدائم؛ الصفحة: https://sdaiaacademy.github.io/productivity/slides/day1.html؛ نحو 11,066 من الوحدات النصية
 - [اليوم 2: الإنتاجية في المهام اليومية](https://sdaiaacademy.github.io/productivity/slides/day2.md): الجلسات: الكتابة والمراسلات بالعربية، القراءة والتلخيص والاستخراج، البيانات والجداول، العروض والصور؛ الصفحة: https://sdaiaacademy.github.io/productivity/slides/day2.html؛ نحو 9,696 من الوحدات النصية
 - [اليوم 3: البحث والمعرفة وإعادة تصميم العمل](https://sdaiaacademy.github.io/productivity/slides/day3.md): الجلسات: البحث العميق والتحقق، معرفة يمكن الوثوق بها: الدفاتر والمشاريع، المساعدات المخصّصة والمهارات، تفكيك مسار العمل وإعادة تصميمه؛ الصفحة: https://sdaiaacademy.github.io/productivity/slides/day3.html؛ نحو 7,716 من الوحدات النصية
 - [اليوم 4: الوكلاء والبناء بالوصف والتبنّي](https://sdaiaacademy.github.io/productivity/slides/day4.md): الجلسات: الوكلاء والمهام المجدولة، البرمجة التوليدية 1: من الفكرة إلى المواصفات، البرمجة التوليدية 2: ابنِ واختبر وانشر، التبنّي المسؤول وخطة المشروع الختامي؛ الصفحة: https://sdaiaacademy.github.io/productivity/slides/day4.html؛ نحو 9,955 من الوحدات النصية
@@ -39,8 +39,8 @@
 
 ## ملفات السياق
 
-- [context/course.md](https://sdaiaacademy.github.io/productivity/context/course.md): المقرر كاملًا، لمساعد يقبل ملفًا مرفقًا، نحو 41,162 من الوحدات النصية
-- [context/day1.md](https://sdaiaacademy.github.io/productivity/context/day1.md): اليوم 1، نحو 11,070 من الوحدات النصية
+- [context/course.md](https://sdaiaacademy.github.io/productivity/context/course.md): المقرر كاملًا، لمساعد يقبل ملفًا مرفقًا، نحو 41,158 من الوحدات النصية
+- [context/day1.md](https://sdaiaacademy.github.io/productivity/context/day1.md): اليوم 1، نحو 11,066 من الوحدات النصية
 - [context/day2.md](https://sdaiaacademy.github.io/productivity/context/day2.md): اليوم 2، نحو 9,696 من الوحدات النصية
 - [context/day3.md](https://sdaiaacademy.github.io/productivity/context/day3.md): اليوم 3، نحو 7,716 من الوحدات النصية
 - [context/day4.md](https://sdaiaacademy.github.io/productivity/context/day4.md): اليوم 4، نحو 9,955 من الوحدات النصية
