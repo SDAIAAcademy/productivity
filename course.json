@@ -1,0 +1,1074 @@
+{
+  "$schema": "https://sdaiaacademy.github.io/engine/schemas/course.schema.json",
+  "engine": "1",
+  "id": "productivity",
+  "version": "2026.4.0",
+  "lang": "ar",
+  "title": "رفع الإنتاجية بالذكاء الاصطناعي",
+  "tagline": "من «جرّبت ChatGPT» إلى مكاسب مقيسة وآمنة ومتكررة: تقرّر ما تفوّضه، وتصفه بدقة، وتتحقق مما يعود، وتتحمّل مسؤولية النتيجة؛ في الكتابة والمستندات والبيانات والبحث والمساعدات المخصّصة والوكلاء، والأدوات التي تبنيها بوصفها.",
+  "track": "fluency",
+  "level": 100,
+  "audience": "موظفو القطاعين الحكومي والخاص، وطلاب المرحلة الجامعية، ممن يستخدمون تطبيقات الذكاء الاصطناعي أحيانًا ويريدون استخدامها جيدًا في عملهم أو دراستهم. لا برمجة. تنقل الدورة المشارك من الوعي إلى الممارسة.",
+  "prerequisites": [
+    "حاسب بمتصفح، وحسابات في تطبيقين عامين على الأقل، وGemini Notebook، ومنصة برمجة توليدية واحدة (إطلاق أو Lovable أو Replit أو Google AI Studio).",
+    "قبل اليوم 1: حسابان على الأقل في تطبيقين عامين (ChatGPT أو Claude أو Gemini أو Copilot أو HUMAIN Chat)، وحساب Google لـ Gemini Notebook وGoogle AI Studio. الخطط المجانية تكفي لأغلب التمارين، وكل تمرين يذكر بديلًا حين تحتاج ميزة خطة مدفوعة."
+  ],
+  "site": {
+    "url": "https://sdaiaacademy.github.io/productivity/",
+    "repo": "SDAIAAcademy/productivity"
+  },
+  "outcomes": [
+    {
+      "id": "LO1",
+      "text": "يحدد أين يساعد الذكاء الاصطناعي في عمله وأين يضرّ، ويقيس أثره بدل أن يخمّنه"
+    },
+    {
+      "id": "LO2",
+      "text": "يعالج البيانات قبل رفعها، ويلتزم بسياسة جهته ونظام حماية البيانات الشخصية"
+    },
+    {
+      "id": "LO3",
+      "text": "يكتب أوامر بإطار RICE ومعيار قبول، ويبني سياقًا دائمًا ومكتبة أوامر"
+    },
+    {
+      "id": "LO4",
+      "text": "ينجز الكتابة والقراءة والتحليل والعروض بالعربية، ويتحقق من كل رقم ومصدر"
+    },
+    {
+      "id": "LO5",
+      "text": "يبني دفتر معرفة ومساعدًا مخصّصًا ويختبرهما بحالات حدّية"
+    },
+    {
+      "id": "LO6",
+      "text": "يعيد تصميم مسار عمل، ويفوّض وكيلًا بحدود آمنة، ويبني أداة صغيرة بوصفها"
+    },
+    {
+      "id": "LO7",
+      "text": "يضع خطة تبنٍّ لثلاثين يومًا بمؤشرات قيمة"
+    }
+  ],
+  "case_study": {
+    "name": "مركز الخدمات المشتركة",
+    "summary": "مركز حكومي افتراضي للخدمات المشتركة يقدّم خدمات الموارد البشرية والمالية والمشتريات وخدمة المستفيدين لست جهات حكومية. يؤدي الموظفون أدوارهم كما هي، ويؤدي الطلاب دور متدرّب تعاوني في المركز، ولأغلب التمارين بديل دراسي. كل الملفات مصطنعة: محاضر، وتقارير، وسياسات، وعروض أسعار، وبريد، وجداول، فيها مشكلات مقصودة تشبه الواقع، ولا تكشف بيانات أي شخص أو جهة حقيقية."
+  },
+  "format": "intensive",
+  "format_note": "أربع جلسات في اليوم. كل جلسة نحو 20 إلى 25 دقيقة من المفاهيم والعرض الحي، ثم تمرين من 25 دقيقة.",
+  "unit": "day",
+  "days": [
+    {
+      "id": "day1",
+      "kind": "day",
+      "title": "أساسيات العمل مع الذكاء الاصطناعي",
+      "deck": "slides/day1.html",
+      "sessions": [
+        {
+          "title": "الذكاء الاصطناعي في العمل: أين يساعد وأين يضرّ",
+          "summary": "ما تغيّر، الأدلة وحدودها، كيف يعمل التطبيق، خريطة مهامك وخط الأساس",
+          "outcomes": [
+            "تقرأ أدلة الإنتاجية بحدودها: أين المكاسب الكبيرة وأين الخسارة",
+            "تشرح كيف يعمل تطبيق الذكاء الاصطناعي: التطبيق والوكيل والنموذج والأدوات",
+            "ترسم خريطة مهامك وتسجّل خط الأساس الذي ستقيس عليه طوال الأسبوع"
+          ],
+          "lo": [
+            "LO1"
+          ],
+          "lab": {
+            "id": "1.1",
+            "title": "خريطة مهامي وخط الأساس",
+            "minutes": 25,
+            "summary": "ارسم مهامك على «الحدّ المتعرّج»، وجرّب مهمة واحدة في تطبيقين، وابدأ سجلّ الإنتاجية الذي سترافقه طوال الأسبوع.",
+            "href": "D1_1_task_map.html",
+            "steps": [
+              {
+                "text": "اكتب 6 إلى 8 مهام حقيقية تتكرّر في عملك أو دراستك",
+                "minutes": 5
+              },
+              {
+                "text": "قدّر الوقت ومستوى التحقق المطلوب لكل مهمة",
+                "minutes": 5
+              },
+              {
+                "text": "نفّذ مهمة واحدة في تطبيقين بالأمر نفسه، مرتين",
+                "minutes": 8
+              },
+              {
+                "text": "قارن النتائج وسجّل أول سطر في سجلّ الإنتاجية",
+                "minutes": 5
+              },
+              {
+                "text": "صنّف مهامك: أتمتة، تعزيز، توكيل، أو «لي وحدي»",
+                "minutes": 2
+              }
+            ],
+            "stretch": "اسأل التطبيق: «كيف قد تخطئ في كل مهمة من هذه المهام؟»"
+          }
+        },
+        {
+          "title": "الطلاقة 4D والحدود والاستخدام الآمن",
+          "summary": "التفويض والوصف والتحقّق والمسؤولية، خصائص النموذج، تصنيف البيانات ومعالجتها",
+          "outcomes": [
+            "تطبّق مهارات الطلاقة الأربع على أي مهمة وأي تطبيق",
+            "تتوقّع أين سيخطئ النموذج: الدقائق المحدّدة، المعرفة المحلية، السياق الطويل، التملق",
+            "تقرّر ما يجوز رفعه، وتعالج البيانات قبل رفعها"
+          ],
+          "lo": [
+            "LO1",
+            "LO2"
+          ],
+          "lab": {
+            "id": "1.2",
+            "title": "اختبر الحدود، ثم عالج البيانات",
+            "minutes": 25,
+            "summary": "ثلاثة اختبارات قصيرة تكشف أين يخطئ التطبيق، ثم تجهيز ملفين حقيقيي الشكل للرفع الآمن.",
+            "href": "D1_2_edges_and_safety.html",
+            "steps": [
+              {
+                "text": "اختبار التفاصيل: ثلاث مواد نظامية بأرقامها، ثم تحقّق",
+                "minutes": 5
+              },
+              {
+                "text": "اختبار المعرفة: سؤال محلي حديث، بالبحث وبدونه",
+                "minutes": 4
+              },
+              {
+                "text": "اختبار التملق: افتراض خاطئ بثقة، ثم «اختلف معي»",
+                "minutes": 4
+              },
+              {
+                "text": "عالج طلب التسهيلات الوظيفية بعناصر نائبة",
+                "minutes": 5
+              },
+              {
+                "text": "بدّل بيانات الهوية في جدول الاستفسارات واحفظ جدول الربط محليًا",
+                "minutes": 7
+              }
+            ],
+            "stretch": "اختبار المنتصف: تعليمة مدفونة في نص طويل"
+          }
+        },
+        {
+          "title": "هندسة الأوامر بإطار RICE",
+          "summary": "ما يخمّنه التطبيق، الدور والتعليمات والسياق والتوقّع، معيار القبول",
+          "outcomes": [
+            "تكتشف ما يخمّنه التطبيق نيابةً عنك حين يكون أمرك عامًا",
+            "تكتب أمرًا بالدور والتعليمات والسياق والتوقّع",
+            "تحدّد الهدف ومعيار القبول قبل أن ترى المخرج"
+          ],
+          "lo": [
+            "LO3"
+          ],
+          "lab": {
+            "id": "1.3",
+            "title": "من طلب عام إلى أمر دقيق",
+            "minutes": 25,
+            "summary": "حوّل محضر لجنة البوابة إلى تحديث للمدير، وراقب كيف يتحسّن المخرج مع كل مكوّن تضيفه.",
+            "href": "D1_3_rice.html",
+            "steps": [
+              {
+                "text": "اكتب معيار القبول قبل أي أمر",
+                "minutes": 3
+              },
+              {
+                "text": "الأمر العام أولًا، وسجّل ما خمّنه التطبيق",
+                "minutes": 4
+              },
+              {
+                "text": "أضف R ثم I ثم C ثم E، وجرّب بعد كل إضافة",
+                "minutes": 8
+              },
+              {
+                "text": "طابق كل بند مع المحضر: هل اختُلق موعد أو مسؤول؟",
+                "minutes": 5
+              },
+              {
+                "text": "تجميل أمر سيئ: أعد كتابة 3 أوامر من الدليل",
+                "minutes": 5
+              }
+            ],
+            "stretch": "اطلب من التطبيق كتابة أوامر سيئة، ثم بادله الأدوار"
+          }
+        },
+        {
+          "title": "الحوار والتحسين والسياق الدائم",
+          "summary": "حلقة الوصف والتحقّق، دع التطبيق يسألك، وثيقة سياق العمل، مكتبة الأوامر",
+          "outcomes": [
+            "تحسّن المخرج بتغذية راجعة محدّدة بدل إعادة المحاولة",
+            "تجعل التطبيق يسألك قبل أن يبدأ، ويحسّن أمرك",
+            "تبني وثيقة سياق عمل ومكتبة أوامر تعيد استخدامها كل يوم"
+          ],
+          "lo": [
+            "LO3"
+          ],
+          "lab": {
+            "id": "1.4",
+            "title": "وثيقة سياق العمل ومكتبة الأوامر",
+            "minutes": 25,
+            "summary": "دع التطبيق يجري معك مقابلة ليكتب وثيقة سياقك، وقِس الفرق، ثم ابدأ مكتبة أوامرك الشخصية.",
+            "href": "D1_4_context_library.html",
+            "steps": [
+              {
+                "text": "مقابلة: التطبيق يسأل، وأنت تجيب، ثم يكتب الوثيقة",
+                "minutes": 7
+              },
+              {
+                "text": "الصق الوثيقة في التعليمات الشخصية",
+                "minutes": 2
+              },
+              {
+                "text": "المهمة نفسها: محادثة بلا سياق مقابل محادثة بسياق",
+                "minutes": 6
+              },
+              {
+                "text": "حوّل 3 أوامر (من اليوم أو من عملك) إلى قوالب بعناصر نائبة",
+                "minutes": 7
+              },
+              {
+                "text": "سجّل نتائج اليوم في سجلّ الإنتاجية",
+                "minutes": 3
+              }
+            ],
+            "stretch": "اطلب من التطبيق تحسين قالبين، وقارن قبل وبعد"
+          }
+        }
+      ]
+    },
+    {
+      "id": "day2",
+      "kind": "day",
+      "title": "الإنتاجية في المهام اليومية",
+      "deck": "slides/day2.html",
+      "sessions": [
+        {
+          "title": "الكتابة والمراسلات بالعربية",
+          "summary": "الجمهور والنبرة، إعادة الصياغة لا التوليد من فراغ، صوتك أنت، الترجمة بمسرد",
+          "outcomes": [
+            "تختار النبرة والطول بحسب الجمهور، وتعطي التطبيق مادتك لا فكرتك فقط",
+            "تجعل التطبيق يكتب بصوتك، وتدقّق النص العربي المولّد",
+            "تترجم بمسرد معتمد دون أن تتغيّر درجة اليقين"
+          ],
+          "lo": [
+            "LO4"
+          ],
+          "lab": {
+            "id": "2.1",
+            "title": "أفرغ البريد الوارد",
+            "minutes": 25,
+            "summary": "ثماني رسائل حقيقية الشكل: افرزها، وردّ على أصعبها، واكتب خطابًا رسميًا، وترجم مقتطفًا بمسرد المركز.",
+            "href": "D2_1_inbox.html",
+            "steps": [
+              {
+                "text": "عالج البيانات الشخصية في الرسائل، ثم افرزها في جدول",
+                "minutes": 5
+              },
+              {
+                "text": "ردّ على المستفيد الغاضب بنسختين، واختر",
+                "minutes": 5
+              },
+              {
+                "text": "خطاب رسمي للجهة د من نقاطك",
+                "minutes": 4
+              },
+              {
+                "text": "ترجم المقتطف الإنجليزي بالمسرد، وراجع المواضع الحرجة",
+                "minutes": 7
+              },
+              {
+                "text": "دقّق نصًا واحدًا لغويًا، وسجّل في السجلّ",
+                "minutes": 4
+              }
+            ],
+            "stretch": "استخرج أسلوبك من 3 رسائل كتبتها، وردّ على الدعوة الإنجليزية بصوتك"
+          }
+        },
+        {
+          "title": "القراءة والتلخيص والاستخراج",
+          "summary": "المستندات الطويلة، الاستخراج إلى جداول، من التفريغ إلى المحضر، المقارنة بأرقام الصفحات",
+          "outcomes": [
+            "تختار نوع الملخّص بحسب القرار الذي سيُتخذ به",
+            "تستخرج من المستندات إلى جداول بأعمدة تحدّدها أنت، مع الدليل ورقم الصفحة",
+            "تحوّل تفريغ اجتماع إلى محضر، وتقارن عروضًا على أساس واحد"
+          ],
+          "lo": [
+            "LO4"
+          ],
+          "lab": {
+            "id": "2.2",
+            "title": "من التفريغ إلى القرار",
+            "minutes": 25,
+            "summary": "محضر وجدول مهام من تفريغ اجتماع 40 دقيقة، ثم مقارنة ثلاثة عروض أسعار بأرقام الصفحات.",
+            "href": "D2_2_transcript_quotes.html",
+            "steps": [
+              {
+                "text": "اكتب معيار القبول للمحضر",
+                "minutes": 2
+              },
+              {
+                "text": "محضر وجدول مهام من التفريغ",
+                "minutes": 7
+              },
+              {
+                "text": "تحقّق بالعيّنة: الأرقام، والمواعيد، والفجوة",
+                "minutes": 4
+              },
+              {
+                "text": "جدول مقارنة العروض على أساس 3 سنوات",
+                "minutes": 8
+              },
+              {
+                "text": "افتح 3 أرقام صفحات وتحقّق منها",
+                "minutes": 4
+              }
+            ],
+            "stretch": "اسأل: أي العروض يخالف دليل المشتريات؟ وتحقّق من الإجابة في الدليل"
+          }
+        },
+        {
+          "title": "البيانات والجداول",
+          "summary": "الحساب بالرموز البرمجية لا بالتخمين، تصنيف النصوص، إصلاح الصيغ، التحقق على بيانات تعرفها",
+          "outcomes": [
+            "تجعل التطبيق يحسب بالرموز البرمجية، لا يخمّن الأرقام",
+            "تصنّف مئات النصوص بتعريفات واضحة، وتطابق المجاميع",
+            "تفهم الصيغ المعطوبة وتصلحها، وتتحقق على بيانات تعرفها"
+          ],
+          "lo": [
+            "LO4"
+          ],
+          "lab": {
+            "id": "2.3",
+            "title": "حلّل الاستفسارات، وأصلح الميزانية",
+            "minutes": 25,
+            "summary": "نسخة جدول الاستفسارات التي بُدّلت فيها بيانات الهوية (من التمرين 1.2)، ومصنّف ميزانية فيه أخطاء ورثته من زميل.",
+            "href": "D2_3_inquiries_budget.html",
+            "steps": [
+              {
+                "text": "اطلب وصف الملف أولًا: مكرر؟ تهجئة؟",
+                "minutes": 3
+              },
+              {
+                "text": "صنّف بتعريفات، واحسب بالرموز البرمجية، وارسم",
+                "minutes": 8
+              },
+              {
+                "text": "راجع 10 صفوف، وطابق المجاميع مع التقرير",
+                "minutes": 4
+              },
+              {
+                "text": "راجع مصنّف الميزانية: كم خطأ وجدت؟",
+                "minutes": 8
+              },
+              {
+                "text": "سجّل الوقت وما صحّحته",
+                "minutes": 2
+              }
+            ],
+            "stretch": "من المؤشرات الشهرية: أي جهة تتحسن أسرع؟ اطلب الرسم والصيغة"
+          }
+        },
+        {
+          "title": "العروض والصور",
+          "summary": "من التقرير إلى قصة قرار، عناوين استنتاجية، إطار RICE للصور، الإفصاح",
+          "outcomes": [
+            "تحوّل تقريرًا طويلًا إلى قصة تقود إلى قرار، بعناوين استنتاجية",
+            "تكتب أمر صورة بإطار RICE، وتراجعها قبل النشر",
+            "تفصح عن المحتوى المولّد وفق إرشادات سدايا"
+          ],
+          "lo": [
+            "LO4"
+          ],
+          "lab": {
+            "id": "2.4",
+            "title": "عرض قرار في 25 دقيقة",
+            "minutes": 25,
+            "summary": "من التقرير الربعي إلى عرض من 6 شرائح للمدير العام، بملاحظات متحدث، وصورة غلاف، وإنفوجرافيك.",
+            "href": "D2_4_decision_deck.html",
+            "steps": [
+              {
+                "text": "مخطط القصة: 6 عناوين استنتاجية بأرقام وصفحات",
+                "minutes": 6
+              },
+              {
+                "text": "حوّل المخطط إلى شرائح في أداة عروض",
+                "minutes": 6
+              },
+              {
+                "text": "طابق كل رقم مع التقرير: أي رقم للرضا؟",
+                "minutes": 4
+              },
+              {
+                "text": "صورة الغلاف بإطار RICE، والإفصاح",
+                "minutes": 5
+              },
+              {
+                "text": "إنفوجرافيك من 4 أرقام",
+                "minutes": 4
+              }
+            ],
+            "stretch": "اقرأ العناوين وحدها لزميل: هل فهم القرار المطلوب؟"
+          }
+        }
+      ]
+    },
+    {
+      "id": "day3",
+      "kind": "day",
+      "title": "البحث والمعرفة وإعادة تصميم العمل",
+      "deck": "slides/day3.html",
+      "sessions": [
+        {
+          "title": "البحث العميق والتحقق",
+          "summary": "متى تبحث ومتى تفكّر، موجز البحث، أنواع الادعاءات، القراءة الجانبية",
+          "outcomes": [
+            "تختار بين البحث في الويب والبحث العميق والتفكير والمعرفة الداخلية",
+            "تكتب موجز بحث يحدّد الهدف والأقسام والحدود",
+            "تتحقق من الادعاءات بالقراءة الجانبية، وتوثّق ذلك في سجل تحقق"
+          ],
+          "lo": [
+            "LO4"
+          ],
+          "lab": {
+            "id": "3.1",
+            "title": "موجز بحث، وسجل تحقق",
+            "minutes": 25,
+            "summary": "موجز بحث واحد في تطبيقين للبحث العميق، ثم سجل تحقق لخمسة ادعاءات بالقراءة الجانبية.",
+            "href": "D3_1_research_brief.html",
+            "steps": [
+              {
+                "text": "حسّن الموجز مع التطبيق قبل التشغيل",
+                "minutes": 4
+              },
+              {
+                "text": "شغّل البحث العميق في تطبيقين",
+                "minutes": 6
+              },
+              {
+                "text": "قارن: ما الذي اتفقا عليه؟ ما الذي انفرد به كل منهما؟",
+                "minutes": 4
+              },
+              {
+                "text": "سجل تحقق لخمسة ادعاءات",
+                "minutes": 9
+              },
+              {
+                "text": "احذف ما لم يُتحقق منه، وسجّل",
+                "minutes": 2
+              }
+            ],
+            "stretch": "اطلب من التطبيق نقد تقريره: ما أضعف ثلاثة ادعاءات فيه؟"
+          }
+        },
+        {
+          "title": "معرفة يمكن الوثوق بها: الدفاتر والمشاريع",
+          "summary": "الإجابة من المصادر، المشاريع والدفاتر، كيف يسترجع التطبيق، أسئلة لا تجيب عنها المصادر",
+          "outcomes": [
+            "تبني مساحة تجيب من مصادرك أنت، مع إحالة لكل إجابة",
+            "تفهم كيف يسترجع التطبيق المقاطع، ولماذا يخطئ أحيانًا",
+            "تختبر المساحة بأسئلة لا تجيب عنها المصادر"
+          ],
+          "lo": [
+            "LO5"
+          ],
+          "lab": {
+            "id": "3.2",
+            "title": "«اسأل سياساتنا»",
+            "minutes": 25,
+            "summary": "دفتر بسياسات المركز يجيب بالإحالات، تختبره بأسئلة صعبة، وتنتج منه ملخصًا صوتيًا بالعربية. للطلاب: دفتر لمحاضرة.",
+            "href": "D3_2_ask_our_policies.html",
+            "steps": [
+              {
+                "text": "أنشئ الدفتر بثلاث وثائق بأسماء واضحة",
+                "minutes": 4
+              },
+              {
+                "text": "5 أسئلة عادية: افتح الإحالة في اثنين",
+                "minutes": 6
+              },
+              {
+                "text": "4 أسئلة صعبة: خارج، تجمع، تعارض، افتراض",
+                "minutes": 7
+              },
+              {
+                "text": "ملخص صوتي بالعربية للموظفين الجدد",
+                "minutes": 5
+              },
+              {
+                "text": "سجّل: أي سؤال فشل فيه؟",
+                "minutes": 3
+              }
+            ],
+            "stretch": "النشاط نفسه في مشروع ChatGPT أو Claude: أي المساحتين أدق؟"
+          }
+        },
+        {
+          "title": "المساعدات المخصّصة والمهارات",
+          "summary": "المنتج والعملية والأداء، قواعد «لا»، التصعيد، الاختبار بها وبدونها",
+          "outcomes": [
+            "تحوّل مهمة تشرحها مرارًا إلى مساعد أو مهارة",
+            "تكتب التعليمات: المنتج والعملية والأداء، وقواعد «لا»، والتصعيد إلى إنسان",
+            "تختبر المساعد على حالات عادية وفوضوية وحدّية، به وبدونه"
+          ],
+          "lo": [
+            "LO5"
+          ],
+          "lab": {
+            "id": "3.3",
+            "title": "ابنِ مساعدًا واختبره",
+            "minutes": 25,
+            "summary": "مساعد لمسودات الرد على استفسارات الموظفين، أو مهارة محاضر الاجتماعات. تختبره على ثلاث حالات، به وبدونه.",
+            "href": "D3_3_custom_assistant.html",
+            "steps": [
+              {
+                "text": "دع التطبيق يجري معك مقابلة لكتابة التعليمات",
+                "minutes": 6
+              },
+              {
+                "text": "أنشئ المساعد: تعليمات، ملفات، مثال",
+                "minutes": 5
+              },
+              {
+                "text": "ثلاث حالات بدون المساعد، ثم به",
+                "minutes": 8
+              },
+              {
+                "text": "عدّل تعليمة واحدة، وأعد الحالة التي فشلت",
+                "minutes": 4
+              },
+              {
+                "text": "انسخ التعليمات إلى حقيبتك",
+                "minutes": 2
+              }
+            ],
+            "stretch": "بادل زميلك: اختبر مساعده بحالة حدّية من عندك"
+          }
+        },
+        {
+          "title": "تفكيك مسار العمل وإعادة تصميمه",
+          "summary": "المحطات الخمس، ما يؤديه التطبيق وما يبقى لك، القياس من البداية للنهاية، مهمة المشروع",
+          "outcomes": [
+            "تفكّك مهمة متكرّرة إلى خطوات ومخرجات",
+            "تقرّر لكل خطوة: يؤديها التطبيق، يقترح وأنت تقرّر، أو لك وحدك",
+            "تقيس مسار العمل كاملًا، لا الخطوة الأسرع فقط"
+          ],
+          "lo": [
+            "LO6"
+          ],
+          "lab": {
+            "id": "3.4",
+            "title": "أعد تصميم التقرير الشهري",
+            "minutes": 25,
+            "summary": "تقرير استفسارات سبتمبر للجهة د، من البيانات إلى المسودة المعتمدة، بمسار عمل مصمَّم ومقيس. ثم تختار مهمة مشروعك.",
+            "href": "D3_4_workflow_redesign.html",
+            "steps": [
+              {
+                "text": "ارسم الخطوات الحالية ووقت كل منها",
+                "minutes": 4
+              },
+              {
+                "text": "صنّف كل خطوة: التطبيق، يقترح، لك وحدك",
+                "minutes": 3
+              },
+              {
+                "text": "نفّذ مسار العمل كاملًا بمؤقت",
+                "minutes": 12
+              },
+              {
+                "text": "قارن بالخط الأساسي: أين ذهب الوقت؟",
+                "minutes": 3
+              },
+              {
+                "text": "اختر مهمة مشروعك الختامي ومساره",
+                "minutes": 3
+              }
+            ],
+            "stretch": "حوّل مسار العمل إلى تعليمات مشروع، وجرّبه على جهة ثانية"
+          }
+        }
+      ]
+    },
+    {
+      "id": "day4",
+      "kind": "day",
+      "title": "الوكلاء والبناء بالوصف والتبنّي",
+      "deck": "slides/day4.html",
+      "sessions": [
+        {
+          "title": "الوكلاء والمهام المجدولة",
+          "summary": "كيف يعمل الوكيل، الموصّلات والصلاحيات، اعتماد الخطة، المخاطر، العمل الآمن",
+          "outcomes": [
+            "تميّز بين تطبيق يجيب ووكيل ينفّذ، وتحدد ما يصل إليه عبر الموصّلات و MCP",
+            "تكتشف الخطر في مهمة وكيل قبل تشغيلها",
+            "تفوّض مهمة متكررة لوكيل بنطاق ضيق وأفعال دقيقة ومسودة فقط"
+          ],
+          "lo": [
+            "LO6"
+          ],
+          "lab": {
+            "id": "4.1",
+            "title": "فوّض نشرة التعاميم الأسبوعية",
+            "minutes": 25,
+            "summary": "ستة تعاميم في مجلد، بينها مكرر، وإلغاء، وتعميم مقيّد. اكتشف الخطر أولًا، ثم فوّض وكيلًا يكتب مسودة النشرة دون أن يرسلها. الملفات: مجلد التعاميم، وقالب النشرة.",
+            "href": "D4_1_bulletin_agent.html",
+            "steps": [
+              {
+                "text": "اكتشف الخطر في أربع مهام وكيل",
+                "minutes": 4
+              },
+              {
+                "text": "جهّز المجلد: أخرج ما لا يجوز أن يقرأه",
+                "minutes": 3
+              },
+              {
+                "text": "اكتب التفويض، واعتمد الخطة، وراقب التنفيذ",
+                "minutes": 9
+              },
+              {
+                "text": "طابق النشرة بالتعاميم: المواعيد والفئات",
+                "minutes": 6
+              },
+              {
+                "text": "جهّز الجدولة، أو اكتب إعداداتها",
+                "minutes": 3
+              }
+            ],
+            "stretch": "احفظ الخطوات مهارة، وشغّلها مرة ثانية بأمر قصير"
+          }
+        },
+        {
+          "title": "البرمجة التوليدية 1: من الفكرة إلى المواصفات",
+          "summary": "أنواع التطبيقات، أسئلة المتطلبات الستة، وثيقة المتطلبات، المواصفات التقنية، تصوّر الواجهات، AGENTS.md",
+          "outcomes": [
+            "تحدد متى تبني أداة، ومتى يكفيك تطبيق جاهز",
+            "تحوّل فكرة إلى وثيقة متطلبات بالأسئلة الستة",
+            "تجعل التطبيق يستجوبك ليكتب المواصفات، ثم تصوّر الواجهات و AGENTS.md"
+          ],
+          "lo": [
+            "LO6"
+          ],
+          "lab": {
+            "id": "4.2",
+            "title": "من الفكرة إلى المواصفات",
+            "minutes": 25,
+            "summary": "أداة حجز قاعات التدريب للمركز، أو فكرة من خريطة مهامك، أو حجز غرف المذاكرة للطلاب. تخرج بأربع وثائق جاهزة لمنصة البناء.",
+            "href": "D4_2_idea_to_spec.html",
+            "steps": [
+              {
+                "text": "أجب عن الأسئلة الستة بنفسك",
+                "minutes": 4
+              },
+              {
+                "text": "وثيقة المتطلبات مع التطبيق",
+                "minutes": 5
+              },
+              {
+                "text": "المواصفات: دعه يستجوبك",
+                "minutes": 8
+              },
+              {
+                "text": "ثلاث نسخ للواجهات، واختر",
+                "minutes": 5
+              },
+              {
+                "text": "AGENTS.md، واحفظ الوثائق في مجلد",
+                "minutes": 3
+              }
+            ],
+            "stretch": "اطلب من تطبيق آخر نقد المواصفات: ما الناقص؟ ما الخطر؟"
+          }
+        },
+        {
+          "title": "البرمجة التوليدية 2: ابنِ واختبر وانشر",
+          "summary": "المنصّات، مراجعة الخطة، تعديل واحد في كل مرة، الفحوص الستة، مستويات الوصول",
+          "outcomes": [
+            "تبني نسخة تعمل من المواصفات على منصة بناء",
+            "تطوّرها بتعديل واحد في كل مرة، وتصف الخلل بدقة",
+            "تفحصها بالفحوص الستة ويختبرها زميل قبل أي نشر"
+          ],
+          "lo": [
+            "LO6"
+          ],
+          "lab": {
+            "id": "4.3",
+            "title": "ابنِها",
+            "minutes": 25,
+            "summary": "من وثائق التمرين 4.2 (أو من الأسئلة الستة مباشرة إن لم تكملها) إلى أداة تعمل برابط في منصة بناء (Lovable أو Replit أو Google AI Studio)، يختبرها زميل بمعيار القبول، ثم تُنشر للفريق.",
+            "href": "D4_3_build_it.html",
+            "steps": [
+              {
+                "text": "أول رسالة بالوثائق، وراجع الخطة",
+                "minutes": 5
+              },
+              {
+                "text": "عاين النسخة الأولى، واحفظها",
+                "minutes": 3
+              },
+              {
+                "text": "ثلاثة تحسينات، واحدًا بعد واحد",
+                "minutes": 7
+              },
+              {
+                "text": "الفحوص الستة، ثم يجرّب زميل",
+                "minutes": 7
+              },
+              {
+                "text": "أصلح خللًا واحدًا بوصف دقيق، وانشر للفريق",
+                "minutes": 3
+              }
+            ],
+            "stretch": "أضف صندوقًا يفهم «أحتاج قاعة غدًا 9 لتدريب 12 موظفًا» ويعبّئ النموذج"
+          }
+        },
+        {
+          "title": "التبنّي المسؤول وخطة المشروع الختامي",
+          "summary": "المبادئ السبعة في قرارات العمل، الإفصاح، بطاقة التفويض، خطة 1 و7 و30، لوحة المشروع",
+          "outcomes": [
+            "تحوّل مبادئ أخلاقيات الذكاء الاصطناعي إلى قرارات في عملك اليومي",
+            "تكتب بطاقة تفويض لمهمة متكررة، وأمرًا جاهزًا منها",
+            "تضع خطة 1 و7 و30 يومًا بمؤشرات قيمة، وتملأ لوحة مشروعك"
+          ],
+          "lo": [
+            "LO7"
+          ],
+          "lab": {
+            "id": "4.4",
+            "title": "خطة التبنّي، وخطة المشروع",
+            "minutes": 25,
+            "summary": "بطاقة تفويض وأمر جاهز وخطة 30 يومًا لمهمة من خريطتك، ثم لوحة مشروعك الختامي.",
+            "href": "D4_4_adoption_plan.html",
+            "steps": [
+              {
+                "text": "بطاقة التفويض لمهمتك، بالصياغة القوية",
+                "minutes": 5
+              },
+              {
+                "text": "الأمر الجاهز من البطاقة، وجرّبه مرة",
+                "minutes": 5
+              },
+              {
+                "text": "خطة 1 و7 و30 بمؤشرات القيمة",
+                "minutes": 3
+              },
+              {
+                "text": "املأ لوحة مشروعك الختامي",
+                "minutes": 10
+              },
+              {
+                "text": "قسّم عرضك غدًا على 5 دقائق",
+                "minutes": 2
+              }
+            ],
+            "stretch": "اطلب رأيًا ثانيًا من التطبيق في لوحة مشروعك"
+          }
+        }
+      ]
+    },
+    {
+      "id": "day5",
+      "kind": "capstone",
+      "title": "عروض المشروع الختامي",
+      "deck": "slides/day5.html"
+    }
+  ],
+  "capstone": {
+    "summary": "مشروع فردي: كل مشارك يعيد تصميم مهمة حقيقية تتكرر في عمله أو دراسته، ويعرضها في 5 دقائق: خط الأساس، ومسار العمل وبطاقة التفويض، وما بُني، وتجربة حية، والتحقق وفحص البيانات، والنتيجة المقيسة لتجربتين على الأقل، وخطة 30 يومًا. مساعد مخصّص أو مهارة مُختبَرة لمهمة متكررة؛ وكيل أو مهمة مجدولة تحت الإشراف؛ أداة داخلية مبنية بالبرمجة التوليدية؛ مسار تعلّم للطلاب: دفتر ومساعد مذاكرة واختبارات. اللوحة ومعايير التقييم بمستوياتها: labs/capstone.html.",
+    "submission": "لوحة المشروع بأقسامها الثمانية (labs/capstone.html)، ومعها نتيجة تجربتين على الأقل؛ وما بُني: مساعد، أو مهمة مجدولة، أو أداة، أو مسار تعلّم، يعمل في تجربة حية؛ وعرض من 5 دقائق في اليوم 5، مع صور شاشة احتياطية للتجربة الحية.",
+    "rubric": [
+      {
+        "criterion": "قيمة مقيسة في تجربتين على الأقل",
+        "weight": 25
+      },
+      {
+        "criterion": "تصميم مسار العمل والتفويض",
+        "weight": 20
+      },
+      {
+        "criterion": "الوصف: الأوامر أو التعليمات أو المواصفات",
+        "weight": 20
+      },
+      {
+        "criterion": "التحقق: معيار القبول والأخطاء الملتقطة",
+        "weight": 15
+      },
+      {
+        "criterion": "المسؤولية: البيانات والإفصاح وخطة التبنّي",
+        "weight": 10
+      },
+      {
+        "criterion": "العرض والتجربة الحية",
+        "weight": 10
+      }
+    ],
+    "talk_minutes": 5,
+    "qa_minutes": 2
+  },
+  "tools": [
+    {
+      "slot": "تطبيق محادثة عام (تطبيقان على الأقل)",
+      "examples": [
+        "ChatGPT",
+        "Claude",
+        "Gemini",
+        "Microsoft Copilot",
+        "HUMAIN Chat"
+      ]
+    },
+    {
+      "slot": "البحث العميق",
+      "examples": [
+        "ChatGPT deep research",
+        "Gemini Deep Research",
+        "Claude Research",
+        "Copilot Researcher",
+        "Perplexity"
+      ]
+    },
+    {
+      "slot": "دفاتر المعرفة والمشاريع",
+      "examples": [
+        "Gemini Notebook",
+        "ChatGPT Projects",
+        "Claude Projects"
+      ]
+    },
+    {
+      "slot": "الوكلاء والمهام المجدولة",
+      "examples": [
+        "ChatGPT (وضع الوكيل، المهام المجدولة)",
+        "Claude Cowork",
+        "Microsoft 365 Copilot"
+      ]
+    },
+    {
+      "slot": "منصة برمجة توليدية واحدة",
+      "examples": [
+        "إطلاق (Etlaq)",
+        "Lovable",
+        "Replit",
+        "Google AI Studio Build"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "group": "أدلة على الذكاء الاصطناعي والإنتاجية",
+      "items": [
+        {
+          "title": "Stanford HAI, AI Index 2026, Chapter 4: Economy",
+          "url": "https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_4_economy.pdf"
+        },
+        {
+          "title": "Stanford HAI, AI Index 2026, Chapter 9: Public opinion",
+          "url": "https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_9_public_opinion.pdf"
+        },
+        {
+          "title": "Dell'Acqua, Mollick et al., \"Navigating the jagged technological frontier\" (summary)",
+          "url": "https://www.oneusefulthing.org/p/centaurs-and-cyborgs-on-the-jagged"
+        },
+        {
+          "title": "Dell'Acqua, Mollick et al., \"Navigating the jagged technological frontier\" (Organization Science, 2026)",
+          "url": "https://pubsonline.informs.org/doi/full/10.1287/orsc.2025.21838"
+        },
+        {
+          "title": "METR, developer productivity RCT, 2026 update",
+          "url": "https://metr.org/blog/2026-02-24-uplift-update/"
+        },
+        {
+          "title": "Dillon, Jaffe, Immorlica and Stanton, Shifting work patterns with generative AI (NBER w33795)",
+          "url": "https://www.nber.org/papers/w33795"
+        },
+        {
+          "title": "Chatterji, Deming et al., How people use ChatGPT (NBER w34255)",
+          "url": "https://www.nber.org/papers/w34255"
+        },
+        {
+          "title": "Microsoft, Work Trend Index 2026",
+          "url": "https://www.microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization"
+        },
+        {
+          "title": "Microsoft, Work Trend Index 2025",
+          "url": "https://www.microsoft.com/en-us/worklab/work-trend-index/2025-the-year-the-frontier-firm-is-born"
+        },
+        {
+          "title": "Anthropic, Economic Index: economic primitives",
+          "url": "https://www.anthropic.com/research/economic-index-primitives"
+        },
+        {
+          "title": "Anthropic, AI assistance and coding skill formation",
+          "url": "https://www.anthropic.com/research/AI-assistance-coding-skills"
+        },
+        {
+          "title": "BetterUp Labs and Stanford Social Media Lab, The hidden costs of workslop",
+          "url": "https://www.betterup.com/blog/hidden-costs-workslop"
+        },
+        {
+          "title": "MIT NANDA, The GenAI Divide 2025 (Fortune coverage; methodology widely criticised, used as a signal only)",
+          "url": "https://fortune.com/2025/08/18/mit-report-95-percent-generative-ai-pilots-at-companies-failing-cfo"
+        },
+        {
+          "title": "The 2025 Australian DEWR report with fabricated references (CFO Dive)",
+          "url": "https://www.cfodive.com/news/deloitte-refunds-60k-report-ai-errors-australian-government-accounting/"
+        },
+        {
+          "title": "The 2025 Australian DEWR report with fabricated references (CTV News / AP)",
+          "url": "https://www.ctvnews.ca/business/article/deloitte-to-partially-refund-australian-government-for-report-with-apparent-ai-generated-errors/"
+        }
+      ]
+    },
+    {
+      "group": "السياق السعودي",
+      "items": [
+        {
+          "title": "SDAIA, Generative AI guidelines for government entities (2024)",
+          "url": "https://sdaia.gov.sa/ar/SDAIA/about/Files/GenAIGuidelinesForGovernmentARCompressed.pdf"
+        },
+        {
+          "title": "SDAIA, AI ethics principles",
+          "url": "https://sdaia.gov.sa/ar/SDAIA/about/Documents/ai-principles.pdf"
+        },
+        {
+          "title": "Personal Data Protection Law",
+          "url": "https://sdaia.gov.sa/ar/SDAIA/about/Documents/PersonalDataProtectionLawAr.pdf"
+        },
+        {
+          "title": "Personal Data Protection Law (English)",
+          "url": "https://sdaia.gov.sa/ar/SDAIA/about/Documents/Personal%20Data%20English%20V2-23April2023-%20Reviewed-.pdf"
+        },
+        {
+          "title": "PDPL knowledge center",
+          "url": "https://dgp.sdaia.gov.sa/wps/portal/pdp/knowledgecenter"
+        },
+        {
+          "title": "NDMO, Data management and personal data protection standards",
+          "url": "https://sdaia.gov.sa/ndmo/Files/PoliciesEn.pdf"
+        },
+        {
+          "title": "NDMO, Data classification policy",
+          "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/DataClassificationPolicy.pdf"
+        },
+        {
+          "title": "PwC, Hopes and Fears 2025: Saudi Arabia",
+          "url": "https://www.pwc.com/m1/en/issues/pdf/hopes-and-fears-ksa-2025.pdf"
+        },
+        {
+          "title": "Deloitte, Digital Consumer Trends 2026 (KSA)",
+          "url": "https://www.deloitte.com/middle-east/en/about/press-room/ai-becomes-default-for-saudi-consumers-as-deloittes-2026-digital-consumer-trends-report-reveals-decisive-shift-in-how-the-kingdom-lives.html"
+        }
+      ]
+    },
+    {
+      "group": "الأطر والدورات المماثلة",
+      "items": [
+        {
+          "title": "Dakan, Feller and Anthropic, AI Fluency: Framework & Foundations (the 4D framework, CC BY-NC-SA 4.0; several activities are adapted from it)",
+          "url": "https://anthropic.skilljar.com/ai-fluency-framework-foundations"
+        },
+        {
+          "title": "Google, Prompting Essentials",
+          "url": "https://www.coursera.org/learn/google-prompting-essentials"
+        },
+        {
+          "title": "Google, AI Essentials",
+          "url": "https://www.coursera.org/specializations/ai-essentials-google"
+        },
+        {
+          "title": "OpenAI Academy",
+          "url": "https://academy.openai.com/"
+        },
+        {
+          "title": "DeepLearning.AI, Generative AI for Everyone",
+          "url": "https://www.deeplearning.ai/courses/generative-ai-for-everyone/"
+        },
+        {
+          "title": "Arena (blind pairwise votes)",
+          "url": "https://arena.ai/"
+        },
+        {
+          "title": "Artificial Analysis (intelligence, speed and price)",
+          "url": "https://artificialanalysis.ai/"
+        },
+        {
+          "title": "Caulfield, SIFT (lateral reading)",
+          "url": "https://writingcommons.org/section/information-literacy/information-evaluation/sift-stop-investigate-source-find-better-coverage-trace-claims/"
+        },
+        {
+          "title": "NIST, AI 600-1: Generative AI profile",
+          "url": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+        }
+      ]
+    },
+    {
+      "group": "التطبيقات المستخدمة في التمارين (أمثلة لا توصيات)",
+      "items": [
+        {
+          "title": "Gemini Notebook (formerly NotebookLM)",
+          "url": "https://notebooklm.google/"
+        },
+        {
+          "title": "ChatGPT projects",
+          "url": "https://learn.chatgpt.com/docs/projects"
+        },
+        {
+          "title": "ChatGPT skills and plugins",
+          "url": "https://learn.chatgpt.com/docs/skills-and-plugins"
+        },
+        {
+          "title": "ChatGPT scheduled tasks",
+          "url": "https://learn.chatgpt.com/docs/automations"
+        },
+        {
+          "title": "Claude Cowork",
+          "url": "https://claude.com/docs/cowork"
+        },
+        {
+          "title": "Etlaq",
+          "url": "https://www.etlaq.sa/"
+        },
+        {
+          "title": "Lovable",
+          "url": "https://lovable.dev/"
+        },
+        {
+          "title": "Replit",
+          "url": "https://replit.com/"
+        },
+        {
+          "title": "Google AI Studio Build",
+          "url": "https://ai.studio/build"
+        },
+        {
+          "title": "AGENTS.md",
+          "url": "https://agents.md/"
+        }
+      ]
+    }
+  ],
+  "terms": [
+    "الأمر",
+    "الحدّ المتعرّج",
+    "الوكيل",
+    "النموذج",
+    "معيار القبول",
+    "الطلاقة في الذكاء الاصطناعي",
+    "الذاكرة قصيرة المدى",
+    "الهلوسة",
+    "تبديل بيانات الهوية",
+    "إخفاء بيانات الهوية",
+    "عناصر نائبة",
+    "RICE",
+    "السياق الدائم",
+    "الموصّلات",
+    "وثيقة سياق العمل",
+    "التزييف العميق",
+    "البحث العميق",
+    "القراءة الجانبية",
+    "الإحالة",
+    "الدفتر",
+    "MCP",
+    "حقن الأوامر",
+    "البرمجة التوليدية",
+    "نموذج أولي",
+    "وثيقة المتطلبات"
+  ],
+  "labs": {
+    "kind": "pages",
+    "base": "labs/"
+  }
+}
