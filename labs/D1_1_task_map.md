@@ -1,6 +1,6 @@
 ---
 course: "رفع الإنتاجية بالذكاء الاصطناعي"
-version: "2026.4.0"
+version: "2026.5.0"
 lab: "1.1"
 language: "ar"
 view: "trainee"

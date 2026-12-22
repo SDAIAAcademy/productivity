@@ -2,16 +2,16 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T13:43:07Z",
-    "version": "2026.4.0",
-    "commit": "cdf17ad"
+    "at": "2026-12-22T13:30:15Z",
+    "version": "2026.5.0",
+    "commit": "2805879"
   },
   "lang": "ar",
   "dir": "rtl",
   "totals": {
     "decks": 5,
     "slides": 211,
-    "words": 16376,
+    "words": 16380,
     "notes": 143,
     "notes_ratio": 0.68,
     "activities": 18,
@@ -53,7 +53,7 @@
       "label": "اليوم 1",
       "title": "أساسيات العمل مع الذكاء الاصطناعي",
       "slides": 55,
-      "words": 4395,
+      "words": 4399,
       "notes": 41,
       "notes_ratio": 0.75,
       "activities": 3,

@@ -1,6 +1,6 @@
 ---
 course: "رفع الإنتاجية بالذكاء الاصطناعي"
-version: "2026.4.0"
+version: "2026.5.0"
 language: "ar"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/productivity/index.html"
@@ -225,4 +225,4 @@ source: "https://sdaiaacademy.github.io/productivity/index.html"
 
 أكاديمية سدايا · مسار الطلاقة في البيانات والذكاء الاصطناعي · رفع الإنتاجية بالذكاء الاصطناعي
 
-إصدار المقرر 2026.4.0 · المحرّك 1.1.2 · بُني في ⁦2026-12-20⁩ · الإيداع cdf17ad
+إصدار المقرر 2026.5.0 · المحرّك 1.1.2 · بُني في ⁦2026-12-22⁩ · الإيداع 2805879

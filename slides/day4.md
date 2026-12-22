@@ -1,6 +1,6 @@
 ---
 course: "رفع الإنتاجية بالذكاء الاصطناعي"
-version: "2026.4.0"
+version: "2026.5.0"
 deck: "day4"
 day: 4
 language: "ar"
