@@ -453,8 +453,50 @@ def write_budget() -> list[str]:
     ]
 
 
+# Centre of each month, January to September: difference from the entity's Q3 figure in the report (days, satisfaction),
+# or the value itself (first-contact resolution, digital share = the portal alone).
+KPI_DAYS = [0.80, 0.73, 0.66, 0.53, 0.46, 0.39, 0.02, 0.25, -0.13]
+KPI_DAYS_Q1 = {2: -0.2, 3: 0.2}  # added in the first quarter, so that entity D improves most and entity C least (Lab 2.3)
+KPI_SAT = [-0.055, -0.047, -0.038, -0.030, -0.022, -0.015, 0.004, 0.009, -0.011]
+KPI_FCR = [0.59, 0.60, 0.61, 0.62, 0.63, 0.64, 0.66, 0.67, 0.68]
+KPI_DIGITAL = [0.30, 0.32, 0.34, 0.35, 0.36, 0.37, 0.40, 0.41, 0.42]
+
+
+def kpi_values(rng: random.Random, requests: list) -> dict:
+    """Draw the monthly values again until their averages, weighted by requests, round to the figures of the quarterly
+    report (Q2, Q3 and each entity in Q3) and of the meeting transcript (August and September)."""
+    rows = range(len(T.REPORT_ENTITIES))
+
+    def mean(v, months, ents=rows):
+        return sum(v[e][m] * requests[e][m] for e in ents for m in months) / sum(requests[e][m] for e in ents for m in months)
+
+    def draw(centre, noise, digits, checks):
+        for _ in range(1_000_000):
+            v = [[round(centre(e, m) + rng.uniform(-noise, noise), digits) for m in range(9)] for e in rows]
+            if all(round(mean(v, months, ents), digits) == target for months, ents, target in checks):
+                return v
+        raise SystemExit("no monthly values match the report")
+
+    q2, q3 = range(3, 6), range(6, 9)
+    report = {k: [float(x.rstrip("%")) / (100 if x.endswith("%") else 1) for x in (a, b)] for k, a, b, _ in T.REPORT_KPIS[1:]}
+    names = list(report)
+    base = [(d, int(s.rstrip("%")) / 100) for _, _, d, s in T.REPORT_ENTITIES]
+
+    def checks(name):
+        return [(q2, rows, report[name][0]), (q3, rows, report[name][1])]
+
+    return {
+        "days": draw(lambda e, m: base[e][0] + KPI_DAYS[m] + (KPI_DAYS_Q1.get(e, 0) if m < 3 else 0), 0.09, 1, checks(names[0]) + [([7], rows, 4.0), ([8], rows, 3.6)]
+                     + [(q3, [e], base[e][0]) for e in rows]),
+        "sat": draw(lambda e, m: base[e][1] + KPI_SAT[m], 0.008, 2, checks(names[1]) + [([8], rows, 0.80)]
+                    + [(q3, [e], base[e][1]) for e in rows]),
+        "fcr": draw(lambda e, m: KPI_FCR[m], 0.02, 2, checks(names[2])),
+        "digital": draw(lambda e, m: KPI_DIGITAL[m], 0.02, 2, checks(names[3])),
+    }
+
+
 def write_kpis(rng: random.Random) -> None:
-    """Monthly service KPIs per entity, January–September 2026; Q3 totals match the quarterly report."""
+    """Monthly service KPIs per entity, January to September 2026; Q2 and Q3 match the quarterly report."""
     path = OUT / "service_kpis_2026.xlsx"
     wb = new_wb(path)
     ws = wb.add_worksheet("المؤشرات الشهرية")
@@ -470,25 +512,25 @@ def write_kpis(rng: random.Random) -> None:
     ws.set_column(1, 1, 30)
     ws.set_column(2, 6, 14)
     months = ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09"]
+    q2_total = int(T.REPORT_KPIS[0][1].replace(",", ""))
+    requests = []
+    for _, q3, _, _ in T.REPORT_ENTITIES:
+        q3m = [round(q3 * 0.327), round(q3 * 0.335)]
+        requests.append([round(q3 / 3 * rng.uniform(0.86, 0.98)) for _ in range(6)] + q3m + [q3 - sum(q3m)])
+    scale = q2_total / sum(sum(e[3:6]) for e in requests)
+    for e in requests:
+        e[3:6] = [round(x * scale) for x in e[3:6]]
+    requests[0][5] += q2_total - sum(sum(e[3:6]) for e in requests)  # what rounding left over
+    v = kpi_values(rng, requests)
     r = 1
-    for ent, q3, days, sat in T.REPORT_ENTITIES:
-        sat_v = int(sat.rstrip("%")) / 100
-        split = [0.327, 0.335]
-        q3m = [round(q3 * split[0]), round(q3 * split[1])]
-        q3m.append(q3 - sum(q3m))
+    for e, (ent, *_) in enumerate(T.REPORT_ENTITIES):
         for mi, m in enumerate(months):
-            if mi >= 6:
-                req = q3m[mi - 6]
-            else:
-                req = round(q3 / 3 * rng.uniform(0.86, 0.98))
-            trend = (8 - mi) * 0.06
             ws.write(r, 0, m, cell)
             ws.write(r, 1, ent, cell)
-            ws.write_number(r, 2, req, cell)
-            ws.write_number(r, 3, round(days + trend + rng.uniform(-0.2, 0.2), 1), one)
-            ws.write_number(r, 4, round(min(0.95, sat_v - trend / 6 + rng.uniform(-0.015, 0.015)), 2), pct)
-            ws.write_number(r, 5, round(0.55 + mi * 0.014 + rng.uniform(-0.02, 0.02), 2), pct)
-            ws.write_number(r, 6, round(0.28 + mi * 0.016 + rng.uniform(-0.02, 0.02), 2), pct)
+            ws.write_number(r, 2, requests[e][mi], cell)
+            ws.write_number(r, 3, v["days"][e][mi], one)
+            for j, k in enumerate(("sat", "fcr", "digital"), 4):
+                ws.write_number(r, j, v[k][e][mi], pct)
             r += 1
     ws.freeze_panes(1, 0)
     ws.autofilter(0, 0, r - 1, len(cols) - 1)
@@ -628,7 +670,7 @@ def report_pages() -> list:
         [("h1", "ملحق: تعريف المؤشرات والمنهجية"),
          ("table", [["المؤشر", "التعريف"], ["متوسط مدة المعالجة", "متوسط أيام العمل من استلام الطلب إلى إغلاقه، للطلبات المغلقة في الربع"],
                     ["رضا المستفيدين", "نسبة من قيّموا الخدمة بـ4 أو 5 من 5 في الاستبيان القصير"], ["الحل من أول تواصل", "نسبة الطلبات التي أُغلقت دون تواصل ثانٍ من المستفيد خلال 7 أيام"],
-                    ["القنوات الرقمية", "البوابة والبريد ونموذج الموقع"]]),
+                    ["القنوات الرقمية", "نسبة الطلبات الواردة عبر البوابة الإلكترونية وحدها، دون البريد الإلكتروني ونموذج الموقع"]]),
          ("p", "تغيرت طريقة جمع الاستبيان في سبتمبر من سؤال في نهاية المكالمة إلى رسالة نصية بعد إغلاق الطلب، فانخفضت نسبة الاستجابة من 31% إلى 12%. "
                "ولذلك تُقرأ نتيجة رضا سبتمبر بحذر."),
          ("small", "مصدر البيانات: نظام إدارة الطلبات ونظام الاتصال ونظام الموارد البشرية والنظام المالي، حتى 30 سبتمبر 2026م.")],
@@ -645,7 +687,7 @@ def hr_faq_pages() -> list:
             cur = []
     if cur:
         pages.append(cur)
-    pages[0].insert(0, ("kv", [("رقم الوثيقة", "HR-FAQ-03"), ("آخر تحديث", "1 أكتوبر 2026م"), ("الجهة المالكة", "إدارة الموارد البشرية")]))
+    pages[0].insert(0, ("kv", [("رقم الوثيقة", "HR-FAQ-03"), ("آخر تحديث", "8 أكتوبر 2026م"), ("الجهة المالكة", "إدارة الموارد البشرية")]))
     return pages
 
 

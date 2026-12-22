@@ -1,5 +1,14 @@
 # Changes
 
+## 2026.5.0 (2026-12-22)
+
+Source: the Director's answers of 22 December 2026 (points C3 and C11). Slide ids, outcomes, checkpoint keys, questions and answer keys are unchanged.
+
+- `mhara-lyst-ttbyq-bl` (day 1): the split of 40% concepts and 60% practice now says that it counts the capstone day.
+- Quarterly report (PDF), appendix: the digital channels indicator is the share of requests that arrive through the portal alone, without email and the web form. The 41%, the target and the verdict stay.
+- Committee minutes (PDF): the meeting took place on Wednesday 7 October, not 14 October, because the meeting of 8 October and the report of 12 October use its decisions. The other dates in the minutes stay: they all come later, and the next meeting is still on 21 October. The staff questions and answers (PDF), which say that the salary certificate comes in a later phase, are dated 8 October, not 1 October.
+- `service_kpis_2026.xlsx`: the monthly values now give the figures of the report. Second quarter: 45,210 requests (44,365 before), 4.2 days (4.1), satisfaction 79% (77%), first contact 63% (60%), digital share 36% (34%). Third quarter: 48,600 requests and 3.8 days as before, satisfaction 81% (80%), first contact 67% (65%), digital share 41% (40%). August is 4.0 days and September 3.6, as in the meeting transcript (3.8 and 3.8 before), and satisfaction in September is 80% (81%). `labs/tools/prepare_files.py` draws the values until they match. In the extra exercise of Lab 2.3, entity D still improves most and entity C least.
+
 ## 2026.4.0 (2026-12-20)
 
 Source: the Director's approval of 20 December 2026 to correct four known errors. Slide ids, outcomes, checkpoint keys and questions are unchanged.
