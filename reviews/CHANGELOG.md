@@ -2,7 +2,7 @@
 
 ## 2026.5.0 (2026-12-22)
 
-Source: the Director's answers of 22 December 2026 (points C3 and C11). Slide ids, outcomes, checkpoint keys, questions and answer keys are unchanged.
+Slide ids, outcomes, checkpoint keys, questions and answer keys are unchanged.
 
 - `mhara-lyst-ttbyq-bl` (day 1): the split of 40% concepts and 60% practice now says that it counts the capstone day.
 - Quarterly report (PDF), appendix: the digital channels indicator is the share of requests that arrive through the portal alone, without email and the web form. The 41%, the target and the verdict stay.
