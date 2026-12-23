@@ -2,13 +2,13 @@
 
 ## 2026.6.0 (2026-12-23)
 
-The four teaching days are shorter on the slides: day 1 from 3,831 words to 2,599, day 2 from 3,333 to 2,443, day 3 from 2,609 to 2,422, day 4 from 3,516 to 2,597. Outcomes, checkpoints, questions, answer keys, labs, data and session times are unchanged, and so are the ids of the slides that stay.
+The four teaching days are shorter on the slides: day 1 from 3,831 words to 2,600, day 2 from 3,333 to 2,459, day 3 from 2,609 to 2,422, day 4 from 3,516 to 2,598. Outcomes, checkpoints, questions, answer keys, labs, data and session times are unchanged, and so are the ids of the slides that stay.
 
 - Prompts that a lab page gives in full appear on the slides in a short form. The spoken explanation is in the trainer notes, which say what each press shows.
 - More tables show the question first and the answer on a press, among them `alamat-tkshf-ns-mtrjm`, `tfrygh-aly-lys-mhdra`, `atlb-shrh-qbl-islah` (day 2), `khmsa-anwaa-adaaat-wlkl` (day 3), `sta-asila-lay-adaa` and `tnzr-shkl-fqt-jrb` (day 4).
 - `mlfat-waqaya-tdrybya-kaml` (day 1) is merged into `mrkz-waha-khdmat-mshtrka`: each lab page lists its own files.
 - `mkhrj-nqta-bdaya-wmraqba` (day 1) is dropped: its survey figures are in the notes of `arba-mharat-ttghyr-hyn`, and the figure on polished but empty content stands on `aghlb-tlbat-ktaba-tadyl` (day 2).
-- `mshrwa-frdy-akhtr-mhmtk` (day 1) is merged into `bnyth-ywm`: `akhtr-mhma-hqyqya-ttkrr` (day 3) presents the capstone project and its tracks.
+- `mshrwa-frdy-akhtr-mhmtk` (day 1) is merged into `bnyth-ywm`: `akhtr-mhma-hqyqya-ttkrr` (day 3) presents the capstone project, and its notes explain the four tracks.
 - `agents-md-mqtatf` (day 4) is merged into `agents-md-kyf-yaml`: the request itself is in Lab 4.2.
 
 ## 2026.5.0 (2026-12-22)
